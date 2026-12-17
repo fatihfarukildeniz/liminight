@@ -332,6 +332,9 @@ html[lang=en] .enote{display:block}
   .sci{padding:56px var(--gut)}
   body.picked .tfoot{padding-bottom:96px}
 }
+
+.trial+.iband{margin-top:0;border-top:0;padding:40px 0}
+@media (max-width:860px){.trial+.iband{margin-top:0;padding:28px 0}}
 </style>
 </head>
 <body>
@@ -342,6 +345,11 @@ html[lang=en] .enote{display:block}
 </header>
 <nav class="mtabs" id="mtabs"><a href="#v-bu-gece" aria-current="page">Bu gece</a><a href="#bilim">Bilimsel arka plan</a><a href="#gecmis">Denemelerin</a></nav>
 <div class="trial"><span><b>Ücretsiz deneme</b> · üyelik gerekmez</span><span>İstediğin kadar deneyebilirsin</span></div>
+<section class="iband" aria-label="Araştırma temeli">
+  <p class="ib-t" data-k="index.p-16">Liminight, <b>MIT</b> ve <b>Harvard</b> araştırmalarında kullanılan teknikler temel alınarak geliştirilmiştir.</p>
+  <div class="ib-l"><img src="assets/logos/mit.svg" alt="MIT" class="mit"><img src="assets/logos/harvard.svg" alt="Harvard University" class="hv"></div>
+  <p class="ib-n" data-k="index.p-17">Hedefli rüya kuluçkası (Dormio) yöntemi, MIT Media Lab ve Harvard Tıp Fakültesi araştırmacılarının ortak çalışmasıyla yayımlandı. Liminight bu çalışmalardan ilham alarak bağımsız şekilde geliştirilmektedir. <a class="u" href="#bilim">Araştırmaları oku</a></p>
+</section>
 
 <main class="wrap">
 <section class="view on" id="v-bu-gece">
@@ -443,6 +451,8 @@ html[lang=en] .enote{display:block}
 <script src="i18n.js"></script>
 <script>
 window.TX={
+"k:index.p-16":"Liminight is built on techniques used in research at <b>MIT</b> and <b>Harvard</b>.",
+"k:index.p-17":"The targeted dream incubation method (Dormio) was published in joint work by researchers at MIT Media Lab and Harvard Medical School. Liminight is developed independently, inspired by these studies. <a class=\"u\" href=\"#bilim\">Read the research</a>",
 "k:panel.h1-1":"Where to tonight?",
 "k:panel.p-1":"Choose a dream, tap <b>Start night mode</b> when you go to bed and leave your phone beside your pillow. Sonira<sup>®</sup> takes care of the rest.",
 "k:panel.p-2":"Tonight's dream",
