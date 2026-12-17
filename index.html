@@ -340,10 +340,10 @@ html[lang=en] .enote{display:block}
 <body>
 <header class="hdr">
   <a class="logo" href="#v-bu-gece">LIMINIGHT</a>
-  <nav class="tabs" id="tabs"><a href="#v-bu-gece" aria-current="page">Bu gece</a><a href="#bilim">Bilimsel arka plan</a><a href="#gecmis">Denemelerin</a></nav>
+  <nav class="tabs" id="tabs"><a href="#v-bu-gece" aria-current="page">Bu gece</a><a href="#bilim">Bilimsel arka plan</a></nav>
   <div class="right"><div class="lang" role="group" aria-label="Dil / Language"><button data-l="tr">TR</button><button data-l="en">EN</button></div></div>
 </header>
-<nav class="mtabs" id="mtabs"><a href="#v-bu-gece" aria-current="page">Bu gece</a><a href="#bilim">Bilimsel arka plan</a><a href="#gecmis">Denemelerin</a></nav>
+<nav class="mtabs" id="mtabs"><a href="#v-bu-gece" aria-current="page">Bu gece</a><a href="#bilim">Bilimsel arka plan</a></nav>
 <div class="trial"><span><b>Ücretsiz deneme</b> · üyelik gerekmez</span><span>İstediğin kadar deneyebilirsin</span></div>
 <section class="iband" aria-label="Araştırma temeli">
   <p class="ib-t" data-k="index.p-16">Liminight, <b>MIT</b> ve <b>Harvard</b> araştırmalarında kullanılan teknikler temel alınarak geliştirilmiştir.</p>
@@ -394,11 +394,6 @@ html[lang=en] .enote{display:block}
   <p class="disc">Liminight bu çalışmalardan ilham alarak bağımsız şekilde geliştirilmektedir; adı geçen kurumlarla bağlantısı yoktur. Liminight bir sağlık ürünü değildir; tanı ya da tedavi amacı taşımaz.</p>
 </div></section>
 
-<section class="wrap hist" id="gecmis">
-  <div class="hist-h"><h2>Denemelerin</h2><button class="u" id="clr" hidden>Hepsini temizle</button></div>
-  <p class="n">Değerlendirmeler yalnızca bu tarayıcıda saklanır; hiçbir sunucuya gönderilmez.</p>
-  <ul class="runs" id="runs"></ul>
-</section>
 <footer class="tfoot"><span>© <span id="yr"></span> Liminight</span><span>Fısıltı sesleri ElevenLabs ile üretilmiştir.</span></footer>
 
 <div class="morn" id="ev" role="dialog" aria-label="Değerlendirme">
@@ -581,13 +576,13 @@ function evChips(){document.querySelectorAll("#ev [data-q]").forEach(c=>{const q
 document.querySelectorAll("#ev [data-q]").forEach(c=>c.onclick=e=>{const b=e.target.closest("button");if(!b)return;const q=c.dataset.q;EV[q]=EV[q]===b.dataset.v?undefined:b.dataset.v;evChips()});
 function openEv(run){lastRun=run;EV={};$("evN").value="";evChips();const c=C.find(d=>d.id===run.id);$("evS").textContent=(c?c.t:"")+" · "+run.mins+(L==="en"?" min":" dk");$("evBg").innerHTML=c?`<img src="${LMI(c.img)}" alt="">`:"";$("ev").classList.add("on")}
 const closeEv=()=>$("ev").classList.remove("on");
-$("evSave").onclick=()=>{const R=ls.get("lmd_runs",[]);R.unshift({id:lastRun.id,at:lastRun.at,dur:lastRun.mins,r:EV.r,s:EV.s,m:EV.m,l:EV.l,n:$("evN").value.trim().slice(0,2000)});ls.set("lmd_runs",R.slice(0,200));runs();closeEv();toast(L==="en"?"Saved. Your sessions are listed below.":"Kaydedildi. Denemelerin aşağıda.");$("gecmis").scrollIntoView({behavior:"smooth"})};
+$("evSave").onclick=()=>{const R=ls.get("lmd_runs",[]);R.unshift({id:lastRun.id,at:lastRun.at,dur:lastRun.mins,r:EV.r,s:EV.s,m:EV.m,l:EV.l,n:$("evN").value.trim().slice(0,2000)});ls.set("lmd_runs",R.slice(0,200));runs();closeEv();toast(L==="en"?"Saved. Thank you!":"Kaydedildi. Teşekkürler!")};
 $("evAgain").onclick=()=>{closeEv();$("start").click()};
 $("evX").onclick=closeEv;
-function runs(){const R=ls.get("lmd_runs",[]);$("clr").hidden=!R.length;
+function runs(){if(!$("runs"))return;const R=ls.get("lmd_runs",[]);$("clr").hidden=!R.length;
   const lab=(q,v)=>q==="r"?"★ "+v+"/5":q==="l"?(v==="yes"?(L==="en"?"Lucid moment":"Berrak an"):""):optTx(q,v);
   $("runs").innerHTML=R.length?R.map(r=>{const c=C.find(d=>d.id===r.id);return`<li class="run"><time>${H(new Date(r.at).toLocaleString(L==="en"?"en-GB":"tr-TR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))} · ${r.dur} ${L==="en"?"min":"dk"}</time><b>${H(c?c.t:r.id)}</b><div class="tags">${["r","s","m","l"].map(q=>r[q]&&lab(q,r[q])?`<span>${H(lab(q,r[q]))}</span>`:"").join("")}</div>${r.n?`<p>${H(r.n)}</p>`:""}</li>`}).join(""):`<li class="empty">${L==="en"?"No sessions yet.":"Henüz deneme yok."}</li>`}
-$("clr").onclick=()=>{if(confirm(L==="en"?"Delete all sessions on this device?":"Bu cihazdaki tüm denemeler silinsin mi?")){ls.set("lmd_runs",[]);runs()}};
+if($("clr"))$("clr").onclick=()=>{if(confirm(L==="en"?"Delete all sessions on this device?":"Bu cihazdaki tüm denemeler silinsin mi?")){ls.set("lmd_runs",[]);runs()}};
 
 /* bilimsel çalışmalar */
 function papers(){$("papers").innerHTML=D.research.map(r=>{const e=E.research[r.id]||[],b=r.b||[],en=L==="en";
